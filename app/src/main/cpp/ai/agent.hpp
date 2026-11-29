@@ -21,7 +21,7 @@ public:
  std::vector<Memory> recall(const std::string& subject) const;
  void setRelationship(const std::string& subject,Relationship value);
  Relationship relationship(const std::string& subject) const;
- void addGoal(Goal goal); const Goal* bestGoal() const;
+ void addGoal(Goal goal); void setGoalActive(const std::string& name,bool active); void clearMemories(); const Goal* bestGoal() const;
  Action choose(const std::vector<Action>& actions);
  void updateMood(float deltaSeconds);
 private:
