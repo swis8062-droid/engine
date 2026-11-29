@@ -11,7 +11,7 @@ Vec3 CharacterControl::resolveVelocity(const Vec3& v)const{if(mode==ControlMode:
 void CharacterEditor::setName(const std::string& n){brain_.name=n;}
 void CharacterEditor::setPersonality(Personality p){p.normalize();brain_.personality=p;}
 void CharacterEditor::setMood(Mood m){brain_.mood=m;}
-void CharacterEditor::setGoalActive(const std::string& n,bool active){for(auto& g:brain_.goals_)if(g.name==n)g.active=active;}
+void CharacterEditor::setGoalActive(const std::string& n,bool active){brain_.setGoalActive(n,active);}
 void CharacterEditor::addGoal(Goal g){brain_.addGoal(std::move(g));}
-void CharacterEditor::clearMemories(){brain_.memories_.clear();}
+void CharacterEditor::clearMemories(){brain_.clearMemories();}
 }
