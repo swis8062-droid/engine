@@ -35,6 +35,28 @@ inline MeshData makeCube(float halfExtent=0.5f, Color color={0.8f,0.8f,0.8f,1.0f
     }
     return mesh;
 }
+inline MeshData makeSphere(float radius=0.5f, std::uint32_t rings=12, std::uint32_t sectors=16, Color color={0.8f,0.8f,0.8f,1.0f}) {
+    MeshData mesh;
+    if(radius<=0.0f || rings<2 || sectors<3) return mesh;
+    for(std::uint32_t r=0;r<=rings;++r){
+        const float v=static_cast<float>(r)/static_cast<float>(rings);
+        const float phi=v*3.14159265358979323846f;
+        for(std::uint32_t s=0;s<=sectors;++s){
+            const float u=static_cast<float>(s)/static_cast<float>(sectors);
+            const float theta=u*6.28318530717958647692f;
+            Vec3 normal{std::sin(phi)*std::cos(theta),std::cos(phi),std::sin(phi)*std::sin(theta)};
+            mesh.vertices.push_back({normal*radius,color,normal});
+        }
+    }
+    for(std::uint32_t r=0;r<rings;++r){
+        for(std::uint32_t s=0;s<sectors;++s){
+            const std::uint32_t a=r*(sectors+1)+s;
+            const std::uint32_t b=a+sectors+1;
+            mesh.indices.insert(mesh.indices.end(),{a,b,a+1,a+1,b,b+1});
+        }
+    }
+    return mesh;
+}
 inline MeshData makePlane(float halfExtent=0.5f, Color color={0.7f,0.7f,0.7f,1.0f}) {
     MeshData mesh;
     if(halfExtent<=0.0f) return mesh;
