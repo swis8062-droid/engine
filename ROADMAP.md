@@ -29,7 +29,8 @@ Status is tracked honestly; checkboxes mean implemented in code, not merely plan
 - [ ] Post-processing / glitch effects
 
 ## M3 — World simulation
-- [ ] Physics and collision queries
+- [x] Basic gravity, velocity integration, and AABB collision resolution (axis-aligned only; tested)
+- [ ] Physics and collision queries (raycasts, more robust contact handling)
 - [ ] Navigation/pathfinding
 - [ ] Behavior trees and agent runtime
 - [ ] Dialogue and character memory
