@@ -38,10 +38,11 @@ Checkboxes represent code implementation, not automatically verified builds. Dev
 - [x] Basic axis-aligned collision resolution
 - [ ] Collision queries and robust contact handling
 - [ ] Navigation/pathfinding
-- [ ] Behavior trees and agent runtime
-- [ ] Dialogue and character memory
-- [ ] Relationship simulation
-- [ ] AI Director
+- [x] Agent runtime (personality, goals, utility actions)
+- [x] Bounded character memory and relationship data
+- [x] Mood states and keyed dialogue selection
+- [x] AI Director event selection and cooldowns
+- [ ] Behavior-tree editor and deeper simulation integration
 
 ## M4 — Editor and tools
 - [ ] Debug overlay
