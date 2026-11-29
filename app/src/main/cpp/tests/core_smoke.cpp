@@ -8,6 +8,8 @@
 #include "../render/mesh.hpp"
 #include "../physics/physics.hpp"
 #include "../ai/agent.hpp"
+#include "../ai/behavior_tree.hpp"
+#include "../scene/nav_grid.hpp"
 #include <cassert>
 #include <cmath>
 #include <memory>
@@ -28,4 +30,11 @@ int main(){
  dce::Registry pr;auto falling=pr.create();pr.transform(falling).position={0,3,0};pr.physics(falling).useGravity=true;dce::PhysicsSystem ps;ps.step(pr,0.05f);assert(pr.transform(falling).position.y<3.0f);
  auto floor=pr.create();pr.physics(floor).isStatic=true;pr.physics(floor).useGravity=false;pr.physics(floor).halfExtents={5,0.5f,5};pr.transform(floor).position={0,-1,0};
  pr.transform(falling).position={0,-0.4f,0};pr.physics(falling).velocity={0,-2,0};ps.step(pr,0.016f);assert(pr.transform(falling).position.y>=-0.01f);assert(pr.physics(falling).velocity.y==0);
+ dce::ai::Context ctx;ctx.flags["ready"]=true;int acts=0; auto bt=std::make_shared<dce::ai::Sequence>(std::vector<dce::ai::NodePtr>{
+  std::make_shared<dce::ai::Condition>([](dce::ai::Context& c){return c.flag("ready");}),
+  std::make_shared<dce::ai::ActionNode>([&](dce::ai::Context&){++acts;return dce::ai::NodeStatus::Success;})
+ });assert(bt->tick(ctx)==dce::ai::NodeStatus::Success&&acts==1);
+ auto selector=std::make_shared<dce::ai::Selector>(std::vector<dce::ai::NodePtr>{std::make_shared<dce::ai::Condition>([](dce::ai::Context&){return false;}),std::make_shared<dce::ai::ActionNode>([](dce::ai::Context&){return dce::ai::NodeStatus::Success;})});assert(selector->tick(ctx)==dce::ai::NodeStatus::Success);
+ dce::NavGrid grid(5,5);assert(grid.valid());grid.setBlocked({2,2});auto path=grid.findPath({0,0},{4,4});assert(path.size()==9&&path.front()==dce::GridPoint{0,0}&&path.back()==dce::GridPoint{4,4});assert(grid.findPath({2,2},{4,4}).empty());
+
 }
