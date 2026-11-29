@@ -1,45 +1,53 @@
-# Roadmap
-## Milestone 0: repository and Android shell
-- [x] NativeActivity project skeleton
-- [x] C++17 / CMake foundation
-- [x] GLES3 context and basic draw
-- [x] Android CI workflow
-- [ ] CI APK validation
+# DCE Development Roadmap
+Status is tracked honestly; checkboxes mean implemented in code, not merely planned.
 
-## Milestone 1: runtime foundations
-- [x] World/entity basics
-- [x] ECS registry with transform/color/tag
-- [x] Frame clock with delta-time clamp
+## M0 — Build foundation
+- [x] NativeActivity + EGL lifecycle shell
+- [x] C++17/CMake project
+- [x] Android CI pipeline
+- [ ] First APK build verified
+
+## M1 — Core runtime
+- [x] World/entity container
+- [x] ECS registry (transform, color, tag data)
+- [x] Frame clock and delta clamp
 - [x] Pointer input abstraction
-- [ ] Full component/system scheduler
-- [ ] Lifecycle-safe resource recreation
+- [x] System scheduler base
+- [ ] Component query/filter and system ordering
+- [ ] Safe resource lifecycle on pause/resume
 - [ ] Versioned scene serialization
 
-## Milestone 2: renderer
-- [x] Runtime shader compilation and linking
-- [x] VAO/VBO geometry
-- [x] Animated color shader
-- [ ] Mesh resource abstraction
-- [ ] Camera matrices and 3D depth
-- [ ] Materials/textures and lighting
-- [ ] Post-process/glitch pipeline
+## M2 — Rendering
+- [x] GLES3 shader compilation and linking
+- [x] VAO/VBO/EBO and indexed geometry
+- [x] Colored 3D cube
+- [x] Perspective projection and matrix helpers
+- [ ] Camera controller
+- [ ] Mesh/resource abstraction
+- [ ] Texture/material system
+- [ ] Lighting and shadow options
+- [ ] Post-processing / glitch effects
 
-## Milestone 3: simulation
-- [ ] Physics/collision system
-- [ ] Navigation and pathfinding
-- [ ] Behavior trees and AI agents
-- [ ] Dialogue, memory, relationship models
+## M3 — World simulation
+- [ ] Physics and collision queries
+- [ ] Navigation/pathfinding
+- [ ] Behavior trees and agent runtime
+- [ ] Dialogue and character memory
+- [ ] Relationship simulation
 - [ ] AI Director
 
-## Milestone 4: tools
-- [ ] Debug UI
-- [ ] Scene inspector
-- [ ] Profiling overlay
-- [ ] Asset import and pipeline
+## M4 — Editor and tools
+- [ ] Debug overlay
+- [ ] Scene editor / inspector
+- [ ] Performance profiler
+- [ ] Asset importer
 
-## Milestone 5: game-ready features
-- [ ] Procedural environments
-- [ ] Save/load and settings
+## M5 — Game-ready systems
+- [ ] Procedural scene generation
+- [ ] Save/load/settings/localization
 - [ ] Audio engine
-- [ ] Networking
-- - [ ] Multiplayer session layer
+- [ ] Multiplayer/network layer
+- [ ] Sample scene/gameplay
+
+## Validation policy
+A feature is marked done only after implementation exists and appropriate tests/build checks pass. APK and device-runtime validation are tracked separately.
