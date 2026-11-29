@@ -28,6 +28,8 @@ public:
  TagComponent& tag(EcsId id);
  PhysicsComponent& physics(EcsId id);
  std::vector<EcsId> entities() const;
+ std::vector<EcsId> findByTag(const std::string& tag) const;
+ std::vector<EcsId> findTagPrefix(const std::string& prefix) const;
 private:
  struct Slot { bool active{false}; TransformComponent transform{}; ColorComponent color{}; TagComponent tag{}; PhysicsComponent physics{}; };
  std::vector<Slot> slots_;
