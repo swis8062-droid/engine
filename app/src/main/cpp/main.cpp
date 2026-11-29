@@ -42,7 +42,7 @@ void android_main(android_app* app){
   if(AInputEvent_getType(e)==AINPUT_EVENT_TYPE_MOTION){
    const int action=AMotionEvent_getAction(e)&AMOTION_EVENT_ACTION_MASK;
    const bool down=action!=AMOTION_EVENT_ACTION_UP&&action!=AMOTION_EVENT_ACTION_CANCEL;
-   s->input.updatePointer(down,AMotionEvent_getX(e,0),AMotionEvent_getY(e,0));return 1;
+   s->input.updatePointer(down,AMotionEvent_getX(e,0),AMotionEvent_getY(e,0));\n   if(s->input.pointerDown&&(action==AMOTION_EVENT_ACTION_MOVE)){s->renderer.orbitCamera(s->input.pointerDeltaX,s->input.pointerDeltaY);}\n   return 1;
   }
   return 0;
  };
