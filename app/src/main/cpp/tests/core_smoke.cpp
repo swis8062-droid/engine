@@ -35,6 +35,6 @@ int main(){
   std::make_shared<dce::ai::ActionNode>([&](dce::ai::Context&){++acts;return dce::ai::NodeStatus::Success;})
  });assert(bt->tick(ctx)==dce::ai::NodeStatus::Success&&acts==1);
  auto selector=std::make_shared<dce::ai::Selector>(std::vector<dce::ai::NodePtr>{std::make_shared<dce::ai::Condition>([](dce::ai::Context&){return false;}),std::make_shared<dce::ai::ActionNode>([](dce::ai::Context&){return dce::ai::NodeStatus::Success;})});assert(selector->tick(ctx)==dce::ai::NodeStatus::Success);
- dce::NavGrid grid(5,5);assert(grid.valid());grid.setBlocked({2,2});auto path=grid.findPath({0,0},{4,4});assert(path.size()==9&&path.front()==dce::GridPoint{0,0}&&path.back()==dce::GridPoint{4,4});assert(grid.findPath({2,2},{4,4}).empty());
+ dce::NavGrid grid(5,5);assert(grid.valid());grid.setBlocked({2,2});auto path=grid.findPath({0,0},{4,4});assert(path.size()==9);assert(path.front().x==0&&path.front().y==0);assert(path.back().x==4&&path.back().y==4);assert(grid.findPath({2,2},{4,4}).empty());
 
 }
