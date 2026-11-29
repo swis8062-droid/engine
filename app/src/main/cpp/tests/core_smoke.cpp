@@ -9,6 +9,7 @@
 #include "../physics/physics.hpp"
 #include "../ai/agent.hpp"
 #include "../ai/behavior_tree.hpp"
+#include "../ai/controller.hpp"
 #include "../scene/nav_grid.hpp"
 #include <cassert>
 #include <cmath>
@@ -36,5 +37,8 @@ int main(){
  });assert(bt->tick(ctx)==dce::ai::NodeStatus::Success&&acts==1);
  auto selector=std::make_shared<dce::ai::Selector>(std::vector<dce::ai::NodePtr>{std::make_shared<dce::ai::Condition>([](dce::ai::Context&){return false;}),std::make_shared<dce::ai::ActionNode>([](dce::ai::Context&){return dce::ai::NodeStatus::Success;})});assert(selector->tick(ctx)==dce::ai::NodeStatus::Success);
  dce::NavGrid grid(5,5);assert(grid.valid());grid.setBlocked({2,2});auto path=grid.findPath({0,0},{4,4});assert(path.size()==9);assert(path.front().x==0&&path.front().y==0);assert(path.back().x==4&&path.back().y==4);assert(grid.findPath({2,2},{4,4}).empty());
+
+ dce::ai::Brain editable("NPC");editable.addGoal({"perform",0.8f,0.8f});dce::ai::CharacterEditor editor(editable);editor.setName("Jester");dce::ai::Personality traits;traits.chaos=1.5f;editor.setPersonality(traits);assert(editable.name=="Jester"&&editable.personality.chaos==1.0f);editor.setGoalActive("perform",false);assert(editable.bestGoal()==nullptr);editor.setMood(dce::ai::Mood::Excited);assert(editable.mood==dce::ai::Mood::Excited);
+ dce::ai::CharacterControl control;assert(control.acceptsAI());control.takeControl();assert(control.acceptsPlayerInput()&&!control.acceptsAI());control.setManualVelocity({1,0,2});auto manual=control.resolveVelocity({0,0,0});assert(manual.x==1&&manual.z==2);control.setActionOverride({"dance",1});assert(control.resolve({"idle",0}).name=="dance");control.pause();assert(control.resolveVelocity({5,5,5}).length()==0);control.releaseControl();assert(control.acceptsAI());
 
 }
