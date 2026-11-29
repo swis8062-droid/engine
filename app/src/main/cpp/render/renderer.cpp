@@ -143,4 +143,3 @@ void Renderer::draw(float t){
     glBindVertexArray(0);
 }
 }
-}
