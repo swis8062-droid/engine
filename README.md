@@ -16,7 +16,8 @@ Mobile-first C++17 3D engine foundation for surreal, colorful, glitch-driven wor
 - Math vectors and Mat4 perspective, look-at, translation, scale, axis rotations and multiplication
 - ECS registry, transform/color/tag/physics components
 - Hierarchical scene graph with parent-child relationships, cycle protection and recursive deletion
-- CPU mesh data and procedural cube, plane and UV-sphere generators
+- CPU mesh data and procedural cube, plane, UV-sphere, cylinder and cone generators
+- Mesh validation for triangle indices and finite position/normal values
 - Material/light data structures with value normalization
 - Frame clock, pointer input abstraction, system scheduler
 - Basic gravity, integration and axis-aligned collision resolution
