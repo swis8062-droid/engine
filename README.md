@@ -21,6 +21,7 @@ Mobile-first C++17 3D engine foundation for surreal, colorful, glitch-driven wor
 - Material/light data structures with value normalization
 - Frame clock, pointer input abstraction, system scheduler
 - Basic gravity, integration and axis-aligned collision resolution
+- AI suite: personality traits, utility action selection, goals, bounded event memory, relationship values, mood state, keyed dialogue and event director
 - Host smoke tests covering core math, ECS, graph, meshes, materials, lights and physics
 
 ## Build
