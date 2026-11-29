@@ -6,7 +6,7 @@ set(CMAKE_CXX_EXTENSIONS OFF)
 set(NATIVE_APP_GLUE ${ANDROID_NDK}/sources/android/native_app_glue/android_native_app_glue.c)
 add_library(dce SHARED
  main.cpp ${NATIVE_APP_GLUE}
- core/log.cpp core/math.cpp ai/agent.cpp ai/behavior_tree.cpp
+ core/log.cpp core/math.cpp ai/agent.cpp ai/behavior_tree.cpp ai/controller.cpp
  scene/world.cpp scene/ecs.cpp scene/nav_grid.cpp
  render/renderer.cpp render/shader.cpp
 )
