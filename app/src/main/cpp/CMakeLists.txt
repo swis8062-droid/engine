@@ -27,4 +27,4 @@ find_library(log-lib log)
 find_library(egl-lib EGL)
 find_library(gles-lib GLESv3)
 
-target_link_libraries(dce PRIVATE ${android-lib} ${log-lib} ${egl-lib} ${gles-lib)
+target_link_libraries(dce PRIVATE ${android-lib} ${log-lib} ${egl-lib} ${gles-lib})
