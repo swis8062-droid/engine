@@ -43,6 +43,7 @@ Checkboxes represent code implementation, not automatically verified builds. Dev
 - [x] Mood states and keyed dialogue selection
 - [x] AI Director event selection and cooldowns
 - [x] Behavior-tree runtime (condition/action, sequence, selector, inverter, repeat)
+- [x] Character manual takeover/pause and live editor API for personality, mood, goals and memory
 - [ ] Behavior-tree editor and deeper simulation integration
 
 ## M4 — Editor and tools
