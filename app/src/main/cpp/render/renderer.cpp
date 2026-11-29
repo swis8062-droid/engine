@@ -30,6 +30,7 @@ uniform float uTime;
 uniform vec3 uLightDirection;
 uniform vec3 uLightColor;
 uniform float uAmbient;
+uniform vec3 uTint;
 out vec4 fragColor;
 void main(){
     vec3 n=normalize(vNormal);
@@ -37,7 +38,7 @@ void main(){
     float diffuse=max(dot(n,l),0.0);
     float pulse=0.96+0.04*sin(uTime*2.0);
     vec3 illumination=uLightColor*(uAmbient+diffuse*0.85);
-    vec3 color=vColor*illumination*pulse;
+    vec3 color=vColor*uTint*illumination*pulse;
     fragColor=vec4(color,1.0);
 })";
 
@@ -95,6 +96,7 @@ void Renderer::initialize(){
     lightDirectionUniform_=glGetUniformLocation(program_,"uLightDirection");
     lightColorUniform_=glGetUniformLocation(program_,"uLightColor");
     ambientUniform_=glGetUniformLocation(program_,"uAmbient");
+    tintUniform_=glGetUniformLocation(program_,"uTint");
     glEnable(GL_DEPTH_TEST);
     ready_=true;
 }
@@ -106,18 +108,39 @@ void Renderer::draw(float t){
     glClearColor(0.035f,0.008f,0.055f,1.0f);
     glClear(GL_COLOR_BUFFER_BIT|GL_DEPTH_BUFFER_BIT);
     if(!ready_)return;
-    Mat4 model=Mat4::rotationY(t*0.65f);
-    Mat4 vp=Mat4::multiply(camera_.projection(),camera_.view());
-    Mat4 mvp=Mat4::multiply(vp,model);
+    const Mat4 vp=Mat4::multiply(camera_.projection(),camera_.view());
     glUseProgram(program_);
-    glUniformMatrix4fv(mvpUniform_,1,GL_FALSE,mvp.m);
-    glUniformMatrix4fv(modelUniform_,1,GL_FALSE,model.m);
     glUniform1f(timeUniform_,t);
     glUniform3f(lightDirectionUniform_,0.35f,-0.8f,-0.45f);
     glUniform3f(lightColorUniform_,1.0f,0.92f,0.82f);
-    glUniform1f(ambientUniform_,0.22f);
+    glUniform1f(ambientUniform_,0.24f);
     glBindVertexArray(vao_);
-    glDrawElements(GL_TRIANGLES,36,GL_UNSIGNED_SHORT,nullptr);
+    auto drawCube=[&](Vec3 position,Vec3 scale,Vec3 tint,float rotationY,float rotationX=0.0f){
+        Mat4 model=Mat4::multiply(Mat4::translation(position),
+            Mat4::multiply(Mat4::rotationY(rotationY),
+                Mat4::multiply(Mat4::rotationX(rotationX),Mat4::scale(scale))));
+        Mat4 mvp=Mat4::multiply(vp,model);
+        glUniformMatrix4fv(mvpUniform_,1,GL_FALSE,mvp.m);
+        glUniformMatrix4fv(modelUniform_,1,GL_FALSE,model.m);
+        glUniform3f(tintUniform_,tint.x,tint.y,tint.z);
+        glDrawElements(GL_TRIANGLES,36,GL_UNSIGNED_SHORT,nullptr);
+    };
+    drawCube({0,-1.25f,0},{3.5f,0.12f,3.5f},{0.22f,0.30f,0.48f},0);
+    for(int i=-5;i<=5;++i){
+        float p=float(i)*0.58f;
+        drawCube({p,-1.10f,0},{0.012f,0.008f,3.1f},{0.12f,0.70f,0.82f},0);
+        drawCube({0,-1.10f,p},{3.1f,0.008f,0.012f},{0.62f,0.15f,0.75f},0);
+    }
+    drawCube({0,0.05f,0},{0.58f,0.58f,0.58f},{1.0f,0.72f,0.18f},t*0.72f,t*0.25f);
+    drawCube({-1.25f,-0.05f,0.15f},{0.38f,0.38f,0.38f},{0.12f,0.85f,0.92f},-t*0.9f);
+    drawCube({1.25f,0.10f,0.15f},{0.42f,0.42f,0.42f},{0.95f,0.22f,0.56f},t*1.1f);
+    drawCube({0,0.95f,0},{0.24f,0.24f,0.24f},{0.32f,0.42f,1.0f},-t*1.4f,t*0.6f);
+    drawCube({-0.45f,0.72f,-1.15f},{0.18f,0.52f,0.18f},{0.20f,0.95f,0.55f},t*0.4f);
+    drawCube({0.45f,0.72f,-1.15f},{0.18f,0.52f,0.18f},{0.20f,0.95f,0.55f},-t*0.4f);
+    drawCube({-2.1f,-0.35f,-1.5f},{0.22f,0.85f,0.22f},{0.78f,0.24f,0.95f},t*0.2f);
+    drawCube({2.1f,-0.35f,-1.5f},{0.22f,0.85f,0.22f},{0.78f,0.24f,0.95f},-t*0.2f);
+    drawCube({0,-0.65f,1.75f},{0.85f,0.16f,0.30f},{0.15f,0.50f,1.0f},t*0.3f);
     glBindVertexArray(0);
+}
 }
 }
