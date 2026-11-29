@@ -19,6 +19,9 @@ struct Mat4 {
   Mat4 r{};if(aspect<=0||nearZ<=0||farZ<=nearZ)return r;
   float f=1.0f/std::tan(fovYRadians*0.5f);r.m[0]=f/aspect;r.m[5]=f;r.m[10]=(farZ+nearZ)/(nearZ-farZ);r.m[11]=-1;r.m[14]=(2*farZ*nearZ)/(nearZ-farZ);return r;
  }
+ static Mat4 rotationY(float a){Mat4 r=identity();r.m[0]=std::cos(a);r.m[2]=-std::sin(a);r.m[8]=std::sin(a);r.m[10]=std::cos(a);return r;}
+ static Mat4 translation(Vec3 v){Mat4 r=identity();r.m[12]=v.x;r.m[13]=v.y;r.m[14]=v.z;return r;}
+ static Mat4 multiply(const Mat4&a,const Mat4&b){Mat4 r{};for(int c=0;c<4;++c)for(int row=0;row<4;++row)for(int k=0;k<4;++k)r.m[c*4+row]+=a.m[k*4+row]*b.m[c*4+k];return r;}
  static Mat4 lookAt(Vec3 eye,Vec3 center,Vec3 up){
   Vec3 f=(center-eye).normalized(),s=Vec3::cross(f,up).normalized(),u=Vec3::cross(s,f);
   Mat4 r=identity();r.m[0]=s.x;r.m[4]=s.y;r.m[8]=s.z;r.m[1]=u.x;r.m[5]=u.y;r.m[9]=u.z;r.m[2]=-f.x;r.m[6]=-f.y;r.m[10]=-f.z;
