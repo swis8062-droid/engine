@@ -1,37 +1,41 @@
 # DCE Development Roadmap
-Status is tracked honestly; checkboxes mean implemented in code, not merely planned.
+Checkboxes represent code implementation, not automatically verified builds. Device runtime checks are tracked separately.
 
 ## M0 — Build foundation
 - [x] NativeActivity + EGL lifecycle shell
 - [x] C++17/CMake project
 - [x] Android CI pipeline
-- [ ] First APK build verified
+- [x] First Android APK build succeeded (initial foundation commit)
 
 ## M1 — Core runtime
 - [x] World/entity container
-- [x] ECS registry (transform, color, tag data)
+- [x] ECS registry (transform, color, tag, physics)
 - [x] Frame clock and delta clamp
 - [x] Pointer input abstraction
-- [x] System scheduler base
+- [x] Priority system scheduler
 - [ ] Component query/filter
-- [x] Priority-ordered system scheduling (lower priority runs first; stable order tested)
-- [ ] Safe resource lifecycle on pause/resume
+- [ ] Resource lifecycle and context-loss recovery
 - [ ] Versioned scene serialization
 
 ## M2 — Rendering
-- [x] GLES3 shader compilation and linking
-- [x] VAO/VBO/EBO and indexed geometry
-- [x] Colored 3D cube
+- [x] GLES3 shader compile/link diagnostics
+- [x] VAO/VBO/EBO indexed geometry demo
+- [x] Colored 3D cube with normals
 - [x] Perspective projection and matrix helpers
-- [ ] Camera controller
-- [ ] Mesh/resource abstraction
-- [ ] Texture/material system
-- [ ] Lighting and shadow options
+- [x] Camera orbit and pinch zoom input
+- [x] CPU mesh generators: cube, plane, UV sphere
+- [x] Material and light data definitions
+- [x] Basic directional diffuse + ambient shader lighting
+- [ ] General mesh upload/draw abstraction
+- [ ] Texture loading and material binding
+- [ ] Point-light shader integration
+- [ ] Shadows
 - [ ] Post-processing / glitch effects
 
 ## M3 — World simulation
-- [x] Basic gravity, velocity integration, and AABB collision resolution (axis-aligned only; tested)
-- [ ] Physics and collision queries (raycasts, more robust contact handling)
+- [x] Gravity and velocity integration
+- [x] Basic axis-aligned collision resolution
+- [ ] Collision queries and robust contact handling
 - [ ] Navigation/pathfinding
 - [ ] Behavior trees and agent runtime
 - [ ] Dialogue and character memory
@@ -49,7 +53,7 @@ Status is tracked honestly; checkboxes mean implemented in code, not merely plan
 - [ ] Save/load/settings/localization
 - [ ] Audio engine
 - [ ] Multiplayer/network layer
-- [ ] Sample scene/gameplay
+- [ ] Sample gameplay scene
 
-## Validation policy
-A feature is marked done only after implementation exists and appropriate tests/build checks pass. APK and device-runtime validation are tracked separately.
+## Validation
+Initial foundation APK build succeeded. New commits require fresh CI verification. A build passing does not substitute for testing on an Android device.
