@@ -5,7 +5,7 @@ namespace dce {
 GLuint compileShader(GLenum type,const char* source){
  GLuint shader=glCreateShader(type); glShaderSource(shader,1,&source,nullptr); glCompileShader(shader);
  GLint ok=0; glGetShaderiv(shader,GL_COMPILE_STATUS,&ok);
- if(!ok){ GLint len=0; glGetShaderiv(shader,GL_INFO_LOG_LENGTH,&len); std::string logText(static_cast<size_t>(len), '\\0'); glGetShaderInfoLog(shader,len,nullptr,logText.data()); log(LogLevel::Error,"Shader compile failed: "+logText); glDeleteShader(shader); return 0; }
+ if(!ok){ GLint len=0; glGetShaderiv(shader,GL_INFO_LOG_LENGTH,&len); std::string logText(static_cast<size_t>(len),'\\0'); glGetShaderInfoLog(shader,len,nullptr,logText.data()); log(LogLevel::Error,"Shader compile failed: "+logText); glDeleteShader(shader); return 0; }
  return shader;
 }
 GLuint createProgram(const char* vertex,const char* fragment){
