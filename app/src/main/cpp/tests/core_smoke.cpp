@@ -7,6 +7,7 @@
 #include "../render/material.hpp"
 #include "../render/mesh.hpp"
 #include "../physics/physics.hpp"
+#include "../ai/agent.hpp"
 #include <cassert>
 #include <cmath>
 #include <memory>
@@ -23,6 +24,7 @@ int main(){
  dce::InputState input;input.updatePointer(true,20,30);input.updatePointer(true,24,38);assert(input.pointerDeltaX==4&&input.pointerDeltaY==8);input.updatePointer(false,24,38);assert(!input.pointerDown);
  dce::FrameClock clock;clock.reset(10.0);assert(clock.tick(10.016)>0.015f);assert(clock.tick(10.5)<=0.1f);
  int order=0;dce::SystemScheduler scheduler;scheduler.add(std::make_unique<CountSystem>(&order,3),30);scheduler.add(std::make_unique<CountSystem>(&order,1),10);scheduler.add(std::make_unique<CountSystem>(&order,2),20);assert(scheduler.size()==3);scheduler.update(0.016f);assert(order==123);
+ dce::ai::Brain npc("Pomni");npc.personality.curiosity=0.9f;npc.remember("player","met at tent",0.8f,1.0f);assert(npc.recall("player").size()==1);npc.setRelationship("player",{0.7f,0.6f,0.1f,0.0f});assert(npc.relationship("player").trust==0.7f);npc.addGoal({"explore",0.9f,0.8f});assert(npc.bestGoal()&&npc.bestGoal()->name=="explore");auto action=npc.choose({{"idle",0.1f},{"explore",0.8f}});assert(action.name=="explore");dce::ai::Dialogue dialogue;dialogue.add("greet",{"Hello!",dce::ai::Mood::Calm,0.0f});assert(dialogue.pick("greet",dce::ai::Mood::Happy,0.0f)=="Hello!");dce::ai::Director director;director.addEvent({"glitch",0.9f,0.0f});assert(director.select(0.8f,0.8f)!=nullptr);director.tick(1.0f);
  dce::Registry pr;auto falling=pr.create();pr.transform(falling).position={0,3,0};pr.physics(falling).useGravity=true;dce::PhysicsSystem ps;ps.step(pr,0.05f);assert(pr.transform(falling).position.y<3.0f);
  auto floor=pr.create();pr.physics(floor).isStatic=true;pr.physics(floor).useGravity=false;pr.physics(floor).halfExtents={5,0.5f,5};pr.transform(floor).position={0,-1,0};
  pr.transform(falling).position={0,-0.4f,0};pr.physics(falling).velocity={0,-2,0};ps.step(pr,0.016f);assert(pr.transform(falling).position.y>=-0.01f);assert(pr.physics(falling).velocity.y==0);
