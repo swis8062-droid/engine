@@ -9,6 +9,7 @@ public:
  void resize(int width,int height);
  void draw(float timeSeconds);
  void orbitCamera(float dx,float dy){camera_.orbit(dx,dy);}
+ void zoomCamera(float delta){camera_.zoom(delta);}
  bool ready() const{return ready_;}
 private:
  int width_{0},height_{0};
