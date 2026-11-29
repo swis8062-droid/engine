@@ -14,12 +14,12 @@ std::vector<EcsId> Registry::entities() const { std::vector<EcsId> out; for(EcsI
 namespace dce {
 std::vector<EcsId> Registry::findByTag(const std::string& wanted) const {
  std::vector<EcsId> result;
- for(EcsId id=0;id<slots_.size();++id) if(slots_[id].active && slots_[id].tag.tag==wanted) result.push_back(id);
+ for(std::size_t slot=0;slot<slots_.size();++slot) if(slots_[slot].active && slots_[slot].tag.tag==wanted) result.push_back(static_cast<EcsId>(slot+1));
  return result;
 }
 std::vector<EcsId> Registry::findTagPrefix(const std::string& prefix) const {
  std::vector<EcsId> result;
- for(EcsId id=0;id<slots_.size();++id) if(slots_[id].active && slots_[id].tag.tag.compare(0,prefix.size(),prefix)==0) result.push_back(id);
+ for(std::size_t slot=0;slot<slots_.size();++slot) if(slots_[slot].active && slots_[slot].tag.tag.compare(0,prefix.size(),prefix)==0) result.push_back(static_cast<EcsId>(slot+1));
  return result;
 }
 }
