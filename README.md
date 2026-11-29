@@ -22,7 +22,9 @@ Mobile-first C++17 3D engine foundation for surreal, colorful, glitch-driven wor
 - Frame clock, pointer input abstraction, system scheduler
 - Basic gravity, integration and axis-aligned collision resolution
 - AI suite: personality traits, utility action selection, goals, bounded event memory, relationship values, mood state, keyed dialogue and event director
-- Host smoke tests covering core math, ECS, graph, meshes, materials, lights and physics
+- Behavior trees: condition/action nodes, sequence, selector, inverter and bounded repeat
+- Grid navigation: A* pathfinding over configurable walkable/blocked cells
+- Host smoke tests covering core math, ECS, graph, meshes, materials, lights, physics, behavior trees and pathfinding
 
 ## Build
 Open GitHub Actions -> Android CI. The pipeline runs host smoke tests, builds assembleDebug, and uploads dce-debug-apk.
