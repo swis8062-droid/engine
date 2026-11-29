@@ -5,6 +5,7 @@
 #include "../scene/ecs.hpp"
 #include "../scene/scene_graph.hpp"
 #include "../render/material.hpp"
+#include "../render/mesh.hpp"
 #include "../physics/physics.hpp"
 #include <cassert>
 #include <cmath>
@@ -15,6 +16,7 @@ int main(){
  assert(std::fabs(dce::Vec3::dot({1,0,0},{0,1,0}))<1e-5f);
  dce::Registry r;auto id=r.create();assert(r.alive(id));r.transform(id).position={1,2,3};r.tag(id).tag="test";assert(r.entities().size()==1);assert(r.destroy(id));assert(!r.alive(id));
  dce::SceneGraph graph;auto root=graph.createNode();auto child=graph.createNode(root);assert(root&&child&&graph.size()==2);graph.get(root)->local.position={2,0,0};graph.get(child)->local.position={0,3,0};auto wm=graph.worldMatrix(child);assert(std::fabs(wm.m[12]-2.0f)<1e-5f&&std::fabs(wm.m[13]-3.0f)<1e-5f);assert(!graph.setParent(root,child));auto detached=graph.createNode();assert(graph.setParent(detached,child));assert(graph.get(detached)->parent==child);assert(graph.destroyNode(child));assert(!graph.contains(child)&&!graph.contains(detached));assert(graph.size()==1);
+ auto cubeMesh=dce::makeCube();assert(cubeMesh.valid()&&cubeMesh.vertices.size()==24&&cubeMesh.indices.size()==36);auto planeMesh=dce::makePlane(2.0f);assert(planeMesh.valid()&&planeMesh.vertices.size()==4&&planeMesh.indices.size()==6);assert(!dce::makeCube(-1.0f).valid());
  dce::Material material;material.metallic=2.0f;material.roughness=0.0f;material.alpha=0.25f;material.normalize();assert(material.metallic==1.0f&&material.roughness>=0.04f&&material.alpha==0.25f);assert(material.isTransparent());dce::Light light;light.direction={0,-5,0};light.intensity=-2.0f;light.normalize();assert(std::fabs(light.direction.y+1.0f)<1e-5f&&light.intensity==0.0f);
  auto projection=dce::Mat4::perspective(1.0f,1.6f,0.1f,100.0f);assert(projection.m[0]!=0&&projection.m[5]!=0);
  auto view=dce::Mat4::lookAt({0,0,3},{0,0,0},{0,1,0});assert(view.m[14]!=0);
