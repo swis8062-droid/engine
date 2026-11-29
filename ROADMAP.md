@@ -37,11 +37,12 @@ Checkboxes represent code implementation, not automatically verified builds. Dev
 - [x] Gravity and velocity integration
 - [x] Basic axis-aligned collision resolution
 - [ ] Collision queries and robust contact handling
-- [ ] Navigation/pathfinding
+- [x] Grid navigation/pathfinding (A*)
 - [x] Agent runtime (personality, goals, utility actions)
 - [x] Bounded character memory and relationship data
 - [x] Mood states and keyed dialogue selection
 - [x] AI Director event selection and cooldowns
+- [x] Behavior-tree runtime (condition/action, sequence, selector, inverter, repeat)
 - [ ] Behavior-tree editor and deeper simulation integration
 
 ## M4 — Editor and tools
