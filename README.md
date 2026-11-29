@@ -1,36 +1,39 @@
 # Digital Circus Engine (DCE)
 
-Mobile-first C++17 3D engine foundation for surreal, colorful, glitch-driven worlds and autonomous character simulations. Inspired by the stagecraft and atmosphere of *The Amazing Digital Circus*, but designed as a general engine.
+Mobile-first C++17 3D engine foundation for surreal, colorful, glitch-driven worlds and autonomous character simulations. Inspired by *The Amazing Digital Circus*, while remaining a general-purpose engine.
 
 ## Platform / build
-- Android 8+ (API 26), NativeActivity
+- Android NativeActivity, Android 8+ (API 26)
 - ARMv7 and ARM64
 - OpenGL ES 3.0
 - C++17, CMake, Gradle
-- GitHub Actions: host core smoke tests + Android debug APK artifact
+- GitHub Actions: host smoke tests + Android debug APK artifact
 
-## Implemented foundation
-- Android app/native lifecycle and EGL context creation
-- GLES3 runtime shader compile/link diagnostics
-- Indexed cube mesh with color attributes, depth test and perspective projection
-- Vector operations, Mat4 perspective/look-at/translation/rotation/multiply
-- World/entity basics and ECS registry (transform, color, tag)
-- Frame clock with delta-time clamp
-- Pointer input state abstraction
-- Lightweight system scheduler
-- CI workflow
+## Implemented code
+- NativeActivity/EGL lifecycle and GLES3 shader compile/link diagnostics
+- Indexed cube renderer with vertex colors, normals, directional diffuse and ambient lighting
+- Camera orbit and pinch-zoom gestures
+- Math vectors and Mat4 perspective, look-at, translation, scale, axis rotations and multiplication
+- ECS registry, transform/color/tag/physics components
+- Hierarchical scene graph with parent-child relationships, cycle protection and recursive deletion
+- CPU mesh data and procedural cube, plane and UV-sphere generators
+- Material/light data structures with value normalization
+- Frame clock, pointer input abstraction, system scheduler
+- Basic gravity, integration and axis-aligned collision resolution
+- Host smoke tests covering core math, ECS, graph, meshes, materials, lights and physics
 
-## Build from GitHub Actions
-Open Actions → Android CI → Run workflow or push to main. The workflow runs core smoke tests, builds assembleDebug, and uploads dce-debug-apk.
+## Build
+Open GitHub Actions -> Android CI. The pipeline runs host smoke tests, builds assembleDebug, and uploads dce-debug-apk.
 
-## Current state
-This is an actively developed foundation, not a completed production engine. The first Android APK build is not yet confirmed. The next engineering tasks are resource lifecycle cleanup, camera controls, mesh/material abstractions, scene serialization, physics, AI, editor tools, audio, and networking.
+## Status
+DCE is an actively developed engine foundation, not yet a complete production engine. The current renderer uses a demo cube; mesh/material/light data are not yet fully integrated into a general draw pipeline. Device runtime, lifecycle robustness, scene serialization, asset loading, advanced physics, AI, editor, audio and networking remain future work.
 
 ## Layout
 - app/src/main/cpp/core: math, logging, timing, input, systems
-- app/src/main/cpp/scene: world and ECS
-- app/src/main/cpp/render: shaders and GLES renderer
-- app/src/main/cpp/tests: host-side smoke tests
-- app/src/main: Android wrapper/manifest
+- app/src/main/cpp/scene: world, ECS and scene graph
+- app/src/main/cpp/render: shaders, renderer, mesh and material data
+- app/src/main/cpp/physics: lightweight physics
+- app/src/main/cpp/tests: host smoke tests
+- app/src/main: Android wrapper / manifest
 
-See ROADMAP.md for planned milestones.
+See ROADMAP.md.
