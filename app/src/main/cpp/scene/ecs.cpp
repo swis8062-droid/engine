@@ -10,3 +10,16 @@ TagComponent& Registry::tag(EcsId id){ if(!alive(id)) throw std::out_of_range("i
 PhysicsComponent& Registry::physics(EcsId id){ if(!alive(id)) throw std::out_of_range("invalid entity"); return slots_[id-1].physics; }
 std::vector<EcsId> Registry::entities() const { std::vector<EcsId> out; for(EcsId i=1;i<=slots_.size();++i) if(alive(i)) out.push_back(i); return out; }
 }
+
+namespace dce {
+std::vector<EcsId> Registry::findByTag(const std::string& wanted) const {
+ std::vector<EcsId> result;
+ for(EcsId id=0;id<slots_.size();++id) if(slots_[id].active && slots_[id].tag.tag==wanted) result.push_back(id);
+ return result;
+}
+std::vector<EcsId> Registry::findTagPrefix(const std::string& prefix) const {
+ std::vector<EcsId> result;
+ for(EcsId id=0;id<slots_.size();++id) if(slots_[id].active && slots_[id].tag.tag.compare(0,prefix.size(),prefix)==0) result.push_back(id);
+ return result;
+}
+}
