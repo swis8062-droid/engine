@@ -24,6 +24,10 @@ jobs:
         uses: android-actions/setup-android@v3
       - name: Install Android packages
         run: sdkmanager "platforms;android-35" "build-tools;35.0.0" "ndk;27.2.12479018" "cmake;3.22.1"
+      - name: Host core smoke tests
+        run: |
+          g++ -std=c++17 -Wall -Wextra -Wpedantic app/src/main/cpp/tests/core_smoke.cpp app/src/main/cpp/scene/ecs.cpp -o core_smoke
+          ./core_smoke
       - name: Build debug APK
         run: gradle --no-daemon assembleDebug
       - name: Upload APK artifact
