@@ -9,6 +9,15 @@ using EcsId = std::uint32_t;
 struct TransformComponent { Vec3 position{}; Vec3 rotation{}; Vec3 scale{1,1,1}; };
 struct ColorComponent { Color color{}; };
 struct TagComponent { std::string tag; };
+struct PhysicsComponent {
+ Vec3 velocity{};
+ Vec3 acceleration{};
+ Vec3 halfExtents{0.5f,0.5f,0.5f};
+ float mass{1.0f};
+ bool enabled{true};
+ bool isStatic{false};
+ bool useGravity{true};
+};
 class Registry {
 public:
  EcsId create();
@@ -17,9 +26,10 @@ public:
  TransformComponent& transform(EcsId id);
  ColorComponent& color(EcsId id);
  TagComponent& tag(EcsId id);
+ PhysicsComponent& physics(EcsId id);
  std::vector<EcsId> entities() const;
 private:
- struct Slot { bool active{false}; TransformComponent transform{}; ColorComponent color{}; TagComponent tag{}; };
+ struct Slot { bool active{false}; TransformComponent transform{}; ColorComponent color{}; TagComponent tag{}; PhysicsComponent physics{}; };
  std::vector<Slot> slots_;
 };
 }
