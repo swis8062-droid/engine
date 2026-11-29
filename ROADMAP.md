@@ -13,7 +13,8 @@ Status is tracked honestly; checkboxes mean implemented in code, not merely plan
 - [x] Frame clock and delta clamp
 - [x] Pointer input abstraction
 - [x] System scheduler base
-- [ ] Component query/filter and system ordering
+- [ ] Component query/filter
+- [x] Priority-ordered system scheduling (lower priority runs first; stable order tested)
 - [ ] Safe resource lifecycle on pause/resume
 - [ ] Versioned scene serialization
 
