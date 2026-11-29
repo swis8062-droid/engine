@@ -16,7 +16,7 @@ private:
  bool ready_{false};
  GLuint program_{0},vao_{0},vbo_{0},ebo_{0};
  GLint mvpUniform_{-1},modelUniform_{-1},timeUniform_{-1};
- GLint lightDirectionUniform_{-1},lightColorUniform_{-1},ambientUniform_{-1};
+ GLint lightDirectionUniform_{-1},lightColorUniform_{-1},ambientUniform_{-1},tintUniform_{-1};
  Camera camera_;
 };
 }
