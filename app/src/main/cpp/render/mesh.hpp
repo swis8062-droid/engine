@@ -57,6 +57,59 @@ inline MeshData makeSphere(float radius=0.5f, std::uint32_t rings=12, std::uint3
     }
     return mesh;
 }
+inline MeshData makeCylinder(float radius=0.5f, float height=1.0f, std::uint32_t segments=16, Color color={0.8f,0.8f,0.8f,1.0f}) {
+    MeshData mesh;
+    if(radius<=0.0f||height<=0.0f||segments<3)return mesh;
+    const float half=height*0.5f;
+    for(std::uint32_t i=0;i<=segments;++i){
+        const float a=static_cast<float>(i)*6.28318530717958647692f/static_cast<float>(segments);
+        Vec3 n{std::cos(a),0,std::sin(a)};
+        mesh.vertices.push_back({{radius*n.x,-half,radius*n.z},color,n});
+        mesh.vertices.push_back({{radius*n.x, half,radius*n.z},color,n});
+    }
+    for(std::uint32_t i=0;i<segments;++i){
+        std::uint32_t b=i*2;
+        mesh.indices.insert(mesh.indices.end(),{b,b+1,b+2,b+2,b+1,b+3});
+    }
+    // Flat caps
+    std::uint32_t bottom=static_cast<std::uint32_t>(mesh.vertices.size());
+    mesh.vertices.push_back({{0,-half,0},color,{0,-1,0}});
+    std::uint32_t top=static_cast<std::uint32_t>(mesh.vertices.size());
+    mesh.vertices.push_back({{0,half,0},color,{0,1,0}});
+    for(std::uint32_t i=0;i<segments;++i){
+        std::uint32_t a=i*2,b=((i+1)%segments)*2;
+        mesh.indices.insert(mesh.indices.end(),{bottom,b,a,top,a+1,b+1});
+    }
+    return mesh;
+}
+inline MeshData makeCone(float radius=0.5f, float height=1.0f, std::uint32_t segments=16, Color color={0.8f,0.8f,0.8f,1.0f}) {
+    MeshData mesh;
+    if(radius<=0.0f||height<=0.0f||segments<3)return mesh;
+    const float half=height*0.5f;
+    for(std::uint32_t i=0;i<=segments;++i){
+        float a=static_cast<float>(i)*6.28318530717958647692f/static_cast<float>(segments);
+        Vec3 n{std::cos(a),radius/height,std::sin(a)};
+        n=n.normalized();
+        mesh.vertices.push_back({{radius*std::cos(a),-half,radius*std::sin(a)},color,n});
+    }
+    const std::uint32_t tip=static_cast<std::uint32_t>(mesh.vertices.size());
+    mesh.vertices.push_back({{0,half,0},color,{0,1,0}});
+    for(std::uint32_t i=0;i<segments;++i)mesh.indices.insert(mesh.indices.end(),{i,i+1,tip});
+    const std::uint32_t base=static_cast<std::uint32_t>(mesh.vertices.size());
+    mesh.vertices.push_back({{0,-half,0},color,{0,-1,0}});
+    for(std::uint32_t i=0;i<segments;++i){
+        float a=static_cast<float>(i)*6.28318530717958647692f/static_cast<float>(segments);
+        mesh.vertices.push_back({{radius*std::cos(a),-half,radius*std::sin(a)},color,{0,-1,0}});
+    }
+    for(std::uint32_t i=0;i<segments;++i)mesh.indices.insert(mesh.indices.end(),{base,base+1+i,base+1+((i+1)%segments)});
+    return mesh;
+}
+inline bool validateMesh(const MeshData& mesh) {
+    if(mesh.vertices.empty()||mesh.indices.empty()||mesh.indices.size()%3!=0)return false;
+    for(auto i:mesh.indices)if(i>=mesh.vertices.size())return false;
+    for(const auto& v:mesh.vertices)if(!std::isfinite(v.position.x)||!std::isfinite(v.position.y)||!std::isfinite(v.position.z)||!std::isfinite(v.normal.x)||!std::isfinite(v.normal.y)||!std::isfinite(v.normal.z))return false;
+    return true;
+}
 inline MeshData makePlane(float halfExtent=0.5f, Color color={0.7f,0.7f,0.7f,1.0f}) {
     MeshData mesh;
     if(halfExtent<=0.0f) return mesh;
