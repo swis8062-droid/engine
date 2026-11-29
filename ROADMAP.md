@@ -23,7 +23,8 @@ Checkboxes represent code implementation, not automatically verified builds. Dev
 - [x] Colored 3D cube with normals
 - [x] Perspective projection and matrix helpers
 - [x] Camera orbit and pinch zoom input
-- [x] CPU mesh generators: cube, plane, UV sphere
+- [x] CPU mesh generators: cube, plane, UV sphere, cylinder, cone
+- [x] Basic CPU mesh validation
 - [x] Material and light data definitions
 - [x] Basic directional diffuse + ambient shader lighting
 - [ ] General mesh upload/draw abstraction
