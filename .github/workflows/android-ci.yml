@@ -20,6 +20,9 @@ jobs:
           g++ -std=c++17 -Wall -Wextra -Wpedantic \
             app/src/main/cpp/tests/core_smoke.cpp \
             app/src/main/cpp/scene/ecs.cpp \
+            app/src/main/cpp/ai/agent.cpp \
+            app/src/main/cpp/ai/behavior_tree.cpp \
+            app/src/main/cpp/scene/nav_grid.cpp \
             -o core_smoke
           ./core_smoke
 
