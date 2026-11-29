@@ -19,7 +19,7 @@ void main(){
     vNormal=mat3(uModel)*aNormal;
     vColor=aColor;
     gl_Position=uMVP*vec4(aPos,1.0);
-})";
+}";
 
 static const char* fragmentSrc=R"(#version 300 es
 precision mediump float;
