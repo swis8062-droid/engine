@@ -12,6 +12,8 @@ std::vector<Memory> Brain::recall(const std::string&s)const{std::vector<Memory> 
 void Brain::setRelationship(const std::string&s,Relationship r){r.normalize();relations_[s]=r;}
 Relationship Brain::relationship(const std::string&s)const{auto it=relations_.find(s);return it==relations_.end()?Relationship{}:it->second;}
 void Brain::addGoal(Goal g){goals_.push_back(std::move(g));}
+void Brain::setGoalActive(const std::string& n,bool active){for(auto& g:goals_)if(g.name==n)g.active=active;}
+void Brain::clearMemories(){memories_.clear();}
 const Goal* Brain::bestGoal()const{const Goal*best=nullptr;float score=-1;for(auto&g:goals_)if(g.score()>score){score=g.score();best=&g;}return best;}
 Action Brain::choose(const std::vector<Action>&a){if(a.empty())return {"idle",0};float best=-1e9f;std::vector<Action> ties;for(auto x:a){x.utility+=personality.chaos*0.12f; if(x.utility>best+0.0001f){best=x.utility;ties={x};}else if(std::fabs(x.utility-best)<0.0001f)ties.push_back(x);}std::uniform_int_distribution<size_t>d(0,ties.size()-1);return ties[d(rng_)];}
 void Brain::updateMood(float dt){if(dt<=0)return;float k=std::min(dt*0.2f,1.0f);if(mood==Mood::Excited&&personality.energy<0.35f)mood=Mood::Calm;else if(mood==Mood::Afraid&&personality.courage>0.75f)mood=Mood::Curious;else if(mood==Mood::Angry&&personality.kindness>0.75f)mood=Mood::Calm;(void)k;}
