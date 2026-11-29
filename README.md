@@ -23,6 +23,7 @@ Mobile-first C++17 3D engine foundation for surreal, colorful, glitch-driven wor
 - Basic gravity, integration and axis-aligned collision resolution
 - AI suite: personality traits, utility action selection, goals, bounded event memory, relationship values, mood state, keyed dialogue and event director
 - Behavior trees: condition/action nodes, sequence, selector, inverter and bounded repeat
+- Character controller: AI/manual takeover, pause, manual velocity/action override, editable name/personality/mood/goals and memory reset
 - Grid navigation: A* pathfinding over configurable walkable/blocked cells
 - Host smoke tests covering core math, ECS, graph, meshes, materials, lights, physics, behavior trees and pathfinding
 
