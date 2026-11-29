@@ -2,6 +2,7 @@
 #include "../core/frame_clock.hpp"
 #include "../core/input.hpp"
 #include "../scene/ecs.hpp"
+#include "../physics/physics.hpp"
 #include <cassert>
 #include <cmath>
 int main(){
@@ -12,4 +13,7 @@ int main(){
  auto view=dce::Mat4::lookAt({0,0,3},{0,0,0},{0,1,0});assert(view.m[14]!=0);
  dce::InputState input;input.updatePointer(true,20,30);input.updatePointer(true,24,38);assert(input.pointerDeltaX==4&&input.pointerDeltaY==8);input.updatePointer(false,24,38);assert(!input.pointerDown);
  dce::FrameClock clock;clock.reset(10.0);assert(clock.tick(10.016)>0.015f);assert(clock.tick(10.5)<=0.1f);
+ dce::Registry pr;auto falling=pr.create();pr.transform(falling).position={0,3,0};pr.physics(falling).useGravity=true;dce::PhysicsSystem ps;ps.step(pr,0.05f);assert(pr.transform(falling).position.y<3.0f);
+ auto floor=pr.create();pr.physics(floor).isStatic=true;pr.physics(floor).useGravity=false;pr.physics(floor).halfExtents={5,0.5f,5};pr.transform(floor).position={0,-1,0};
+ pr.transform(falling).position={0,-0.4f,0};pr.physics(falling).velocity={0,-2,0};ps.step(pr,0.016f);assert(pr.transform(falling).position.y>=-0.01f);assert(pr.physics(falling).velocity.y==0);
 }
