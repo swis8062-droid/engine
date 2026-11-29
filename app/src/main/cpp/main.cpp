@@ -22,6 +22,7 @@ struct AppState {
     dce::InputState input;
     dce::FrameClock clock;
     bool initialized{false};
+    float previousPinchDistance{0.0f};
 };
 
 void destroyEgl(AppState& state) {
@@ -102,8 +103,20 @@ void android_main(android_app* app) {
         const int action = AMotionEvent_getAction(event) & AMOTION_EVENT_ACTION_MASK;
         const bool down = action != AMOTION_EVENT_ACTION_UP && action != AMOTION_EVENT_ACTION_CANCEL;
         state->input.updatePointer(down, AMotionEvent_getX(event, 0), AMotionEvent_getY(event, 0));
-        if (state->input.pointerDown && action == AMOTION_EVENT_ACTION_MOVE) {
-            state->renderer.orbitCamera(state->input.pointerDeltaX, state->input.pointerDeltaY);
+        const size_t pointerCount = AMotionEvent_getPointerCount(event);
+        if (action == AMOTION_EVENT_ACTION_MOVE && pointerCount >= 2) {
+            const float dx = AMotionEvent_getX(event, 1) - AMotionEvent_getX(event, 0);
+            const float dy = AMotionEvent_getY(event, 1) - AMotionEvent_getY(event, 0);
+            const float distance = std::sqrt(dx * dx + dy * dy);
+            if (state->previousPinchDistance > 0.0f) {
+                state->renderer.zoomCamera((distance - state->previousPinchDistance) * 0.01f);
+            }
+            state->previousPinchDistance = distance;
+        } else {
+            state->previousPinchDistance = 0.0f;
+            if (state->input.pointerDown && action == AMOTION_EVENT_ACTION_MOVE) {
+                state->renderer.orbitCamera(state->input.pointerDeltaX, state->input.pointerDeltaY);
+            }
         }
         return 1;
     };
