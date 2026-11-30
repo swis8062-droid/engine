@@ -47,19 +47,19 @@ void EditorUI::draw(){
  if(!ready_||w_<1||h_<1)return;
  glDisable(GL_DEPTH_TEST);
  const float top=38,side=std::max(110.0f,float(w_)*0.20f),right=std::max(105.0f,float(w_)*0.21f),bottom=70;
- rect(0,0,float(w_),float(h_),0.055f,0.065f,0.085f);
+ // transparent viewport: preserve the 3D scene behind editor panels
  rect(0,0,float(w_),top,0.105f,0.115f,0.145f);
- text(10,12,"SALAH ENGINE",1.45f,0.90f,0.92f,1.0f);
- text(float(w_)*0.42f,13,"SCENE  GAME  SCRIPT",1.0f,0.70f,0.75f,0.80f);
+ text(10,12,"SALAH ENGINE",2.0f,0.90f,0.92f,1.0f);
+ text(float(w_)*0.42f,13,"SCENE  GAME  SCRIPT",1.45f,0.70f,0.75f,0.80f);
  rect(0,top,side,float(h_)-top-bottom,0.085f,0.095f,0.12f);
- if(sceneOpen_){text(8,top+9,"SCENE",1.0f,0.95f,0.70f,0.28f);text(12,top+27,"WORLD",1.0f,0.8f,0.85f,0.9f);text(16,top+43,"STAGE",1.0f,0.75f,0.78f,0.82f);text(16,top+58,"PLAYER",1.0f,0.35f,0.9f,0.75f);text(16,top+73,"CAMERA",1.0f,0.7f,0.8f,0.9f);}
+ if(sceneOpen_){text(8,top+9,"SCENE",1.6f,0.95f,0.70f,0.28f);text(12,top+27,"WORLD",1.45f,0.8f,0.85f,0.9f);text(16,top+43,"STAGE",1.45f,0.75f,0.78f,0.82f);text(16,top+58,"PLAYER",1.45f,0.35f,0.9f,0.75f);text(16,top+73,"CAMERA",1.45f,0.7f,0.8f,0.9f);}
  float vx=side,vy=top,vw=float(w_)-side-right,vh=float(h_)-top-bottom;
- rect(vx,vy,vw,vh,0.035f,0.04f,0.055f);
- text(vx+8,vy+8,"3D VIEWPORT",1.0f,0.45f,0.55f,0.62f);
+ // viewport intentionally transparent so 3D content remains visible
+ text(vx+8,vy+8,"3D VIEWPORT",1.6f,0.45f,0.55f,0.62f);
  rect(float(w_)-right,top,right,float(h_)-top-bottom,0.085f,0.095f,0.12f);
- if(inspectorOpen_){text(float(w_)-right+8,top+9,"INSPECTOR",1.0f,0.95f,0.70f,0.28f);text(float(w_)-right+8,top+28,"TRANSFORM",1.0f,0.8f,0.85f,0.9f);text(float(w_)-right+8,top+45,"POSITION",1.0f,0.65f,0.72f,0.8f);text(float(w_)-right+8,top+62,"ROTATION",1.0f,0.65f,0.72f,0.8f);text(float(w_)-right+8,top+79,"SCALE",1.0f,0.65f,0.72f,0.8f);}
+ if(inspectorOpen_){text(float(w_)-right+8,top+9,"INSPECTOR",1.5f,0.95f,0.70f,0.28f);text(float(w_)-right+8,top+28,"TRANSFORM",1.35f,0.8f,0.85f,0.9f);text(float(w_)-right+8,top+45,"POSITION",1.35f,0.65f,0.72f,0.8f);text(float(w_)-right+8,top+62,"ROTATION",1.35f,0.65f,0.72f,0.8f);text(float(w_)-right+8,top+79,"SCALE",1.35f,0.65f,0.72f,0.8f);}
  rect(0,float(h_)-bottom,float(w_),bottom,0.10f,0.11f,0.14f);
- if(bottomOpen_){text(9,float(h_)-bottom+10,"OUTPUT  DEBUGGER  ASSETS",1.0f,0.72f,0.76f,0.83f);text(9,float(h_)-bottom+28,"READY - GLES3 - 60 FPS TARGET",1.0f,0.40f,0.85f,0.65f);}
+ if(bottomOpen_){text(9,float(h_)-bottom+10,"OUTPUT  DEBUGGER  ASSETS",1.45f,0.72f,0.76f,0.83f);text(9,float(h_)-bottom+28,"READY - GLES3 - 60 FPS TARGET",1.35f,0.40f,0.85f,0.65f);}
  glEnable(GL_DEPTH_TEST);
 }
 bool EditorUI::tap(float x,float y){
