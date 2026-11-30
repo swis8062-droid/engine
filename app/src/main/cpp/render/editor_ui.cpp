@@ -38,7 +38,7 @@ void EditorUI::rect(float x,float y,float w,float h,float r,float g,float b){
  glBindBuffer(GL_ARRAY_BUFFER,vbo_);glBufferData(GL_ARRAY_BUFFER,sizeof(v),v,GL_STREAM_DRAW);glEnableVertexAttribArray(0);glVertexAttribPointer(0,2,GL_FLOAT,GL_FALSE,0,nullptr);glDrawArrays(GL_TRIANGLES,0,6);
 }
 void EditorUI::text(float x,float y,const std::string&s,float k,float r,float g,float b){
- for(char c:s){if(c==' '){x+=4*k;continue;}const char*bits=glyph(c);if(bits){for(int yy=0;yy<6;yy++)for(int xx=0;xx<5;xx++{int n=yy*5+xx;if(bits[n]=='1')rect(x+xx*k,y+yy*k,k,k,r,g,b);}}x+=6*k;}
+ for(char c:s){if(c==' '){x+=4*k;continue;}const char*bits=glyph(c);if(bits){for(int yy=0;yy<6;yy++)for(int xx=0;xx<5;xx++){int n=yy*5+xx;if(bits[n]=='1')rect(x+xx*k,y+yy*k,k,k,r,g,b);}}x+=6*k;}
 }
 void EditorUI::draw(){
  if(!ready_||w_<1||h_<1)return;
