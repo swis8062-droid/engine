@@ -38,7 +38,7 @@ void EditorUI::rect(float x,float y,float w,float h,float r,float g,float b){
  glBindBuffer(GL_ARRAY_BUFFER,vbo_);glBufferData(GL_ARRAY_BUFFER,sizeof(v),v,GL_STREAM_DRAW);glEnableVertexAttribArray(0);glVertexAttribPointer(0,2,GL_FLOAT,GL_FALSE,0,nullptr);glDrawArrays(GL_TRIANGLES,0,6);
 }
 void EditorUI::text(float x,float y,const std::string&s,float k,float r,float g,float b){
- for(char c:s){if(c==' '){x+=4*k;continue;}const char*bits=glyph(c);if(bits){for(int yy=0;yy<7;yy++)for(int xx=0;xx<5;xx++){int n=yy*5+xx;if(bits[n]=='1')rect(x+xx*k,y+yy*k,k,k,r,g,b);}}x+=6*k;}
+ for(char c:s){if(c==' '){x+=4*k;continue;}const char*bits=glyph(c);if(bits){for(int yy=0;yy<6;yy++for(int xx=0;xx<5;xx++){int n=yy*5+xx;if(bits[n]=='1')rect(x+xx*k,y+yy*k,k,k,r,g,b);}}x+=6*k;}
 }
 void EditorUI::draw(){
  if(!ready_||w_<1||h_<1)return;
@@ -57,7 +57,7 @@ void EditorUI::draw(){
  rect(0,float(h_)-bottom,float(w_),bottom,0.10f,0.11f,0.14f);
  if(bottomOpen_){text(9,float(h_)-bottom+10,"OUTPUT  DEBUGGER  ASSETS",1.0f,0.72f,0.76f,0.83f);text(9,float(h_)-bottom+28,"READY - GLES3 - 60 FPS TARGET",1.0f,0.40f,0.85f,0.65f);}
  // editor tabs / clickable pills
- rect(6,4,88,30,0.18f,0.22f,0.29f);rect(float(w_)-right+4,4,85,30,0.18f,0.22f,0.29f);
+
 }
 bool EditorUI::tap(float x,float y){
  if(y<38){if(x<110){sceneOpen_=!sceneOpen_;return true;}if(x>float(w_)-120){inspectorOpen_=!inspectorOpen_;return true;}if(x>float(w_)*0.35f&&x<float(w_)*0.62f){bottomOpen_=!bottomOpen_;return true;}}
