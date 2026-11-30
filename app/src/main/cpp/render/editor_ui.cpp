@@ -50,7 +50,7 @@ void EditorUI::draw(){
  // transparent viewport: preserve the 3D scene behind editor panels
  rect(0,0,float(w_),top,0.105f,0.115f,0.145f);
  text(10,12,"SALAH ENGINE",2.0f,0.90f,0.92f,1.0f);
- text(float(w_)*0.42f,13,"SCENE  GAME  SCRIPT",1.45f,0.70f,0.75f,0.80f);
+ text(float(w_)*0.32f,13,"SCENE  GAME",1.35f,0.70f,0.75f,0.80f);\n rect(float(w_)-238,4,68,30,0.20f,0.25f,0.32f);text(float(w_)-225,13,"ADD",1.6f,0.90f,0.92f,1.0f);\n rect(float(w_)-160,4,68,30,0.20f,0.25f,0.32f);text(float(w_)-147,13,"PLAY",1.6f,0.40f,0.95f,0.65f);\n rect(float(w_)-82,4,74,30,0.20f,0.25f,0.32f);text(float(w_)-70,13,"SAVE",1.6f,0.95f,0.75f,0.30f);
  rect(0,top,side,float(h_)-top-bottom,0.085f,0.095f,0.12f);
  if(sceneOpen_){text(8,top+9,"SCENE",1.6f,0.95f,0.70f,0.28f);text(12,top+27,"WORLD",1.45f,0.8f,0.85f,0.9f);text(16,top+43,"STAGE",1.45f,0.75f,0.78f,0.82f);text(16,top+58,"PLAYER",1.45f,0.35f,0.9f,0.75f);text(16,top+73,"CAMERA",1.45f,0.7f,0.8f,0.9f);}
  float vx=side,vy=top,vw=float(w_)-side-right,vh=float(h_)-top-bottom;
@@ -63,7 +63,7 @@ void EditorUI::draw(){
  glEnable(GL_DEPTH_TEST);
 }
 bool EditorUI::tap(float x,float y){
- if(y<38){if(x<110){sceneOpen_=!sceneOpen_;return true;}if(x>float(w_)-120){inspectorOpen_=!inspectorOpen_;return true;}if(x>float(w_)*0.35f&&x<float(w_)*0.62f){bottomOpen_=!bottomOpen_;return true;}}
+ if(y<38){if(x<110){sceneOpen_=!sceneOpen_;return true;}if(x>float(w_)-120){inspectorOpen_=!inspectorOpen_;return true;}if(x>float(w_)-240){bottomOpen_=!bottomOpen_;return true;}if(x>float(w_)*0.28f&&x<float(w_)*0.62f){bottomOpen_=!bottomOpen_;return true;}}
  if(y>float(h_)-70){bottomOpen_=!bottomOpen_;return true;}
  return x<120||x>float(w_)-125;
 }
