@@ -25,6 +25,7 @@ struct AppState {
     dce::FrameClock clock;
     bool initialized{false};
     float previousPinchDistance{0.0f};
+    bool uiGesture{false};
 };
 
 void destroyEgl(AppState& state) {
@@ -116,7 +117,7 @@ void android_main(android_app* app) {
             state->previousPinchDistance = distance;
         } else {
             state->previousPinchDistance = 0.0f;
-            if (state->input.pointerDown && action == AMOTION_EVENT_ACTION_MOVE) {
+            if (state->input.pointerDown && action == AMOTION_EVENT_ACTION_MOVE && !state->uiGesture) {
                 state->renderer.orbitCamera(state->input.pointerDeltaX, state->input.pointerDeltaY);
             }
         }
