@@ -42,6 +42,7 @@ void EditorUI::text(float x,float y,const std::string&s,float k,float r,float g,
 }
 void EditorUI::draw(){
  if(!ready_||w_<1||h_<1)return;
+ glDisable(GL_DEPTH_TEST);
  const float top=38,side=std::max(110.0f,float(w_)*0.20f),right=std::max(105.0f,float(w_)*0.21f),bottom=70;
  rect(0,0,float(w_),float(h_),0.055f,0.065f,0.085f);
  rect(0,0,float(w_),top,0.105f,0.115f,0.145f);
@@ -56,8 +57,7 @@ void EditorUI::draw(){
  if(inspectorOpen_){text(float(w_)-right+8,top+9,"INSPECTOR",1.0f,0.95f,0.70f,0.28f);text(float(w_)-right+8,top+28,"TRANSFORM",1.0f,0.8f,0.85f,0.9f);text(float(w_)-right+8,top+45,"POSITION",1.0f,0.65f,0.72f,0.8f);text(float(w_)-right+8,top+62,"ROTATION",1.0f,0.65f,0.72f,0.8f);text(float(w_)-right+8,top+79,"SCALE",1.0f,0.65f,0.72f,0.8f);}
  rect(0,float(h_)-bottom,float(w_),bottom,0.10f,0.11f,0.14f);
  if(bottomOpen_){text(9,float(h_)-bottom+10,"OUTPUT  DEBUGGER  ASSETS",1.0f,0.72f,0.76f,0.83f);text(9,float(h_)-bottom+28,"READY - GLES3 - 60 FPS TARGET",1.0f,0.40f,0.85f,0.65f);}
- // editor tabs / clickable pills
-
+ glEnable(GL_DEPTH_TEST);
 }
 bool EditorUI::tap(float x,float y){
  if(y<38){if(x<110){sceneOpen_=!sceneOpen_;return true;}if(x>float(w_)-120){inspectorOpen_=!inspectorOpen_;return true;}if(x>float(w_)*0.35f&&x<float(w_)*0.62f){bottomOpen_=!bottomOpen_;return true;}}
