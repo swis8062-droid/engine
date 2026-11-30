@@ -43,6 +43,7 @@ void main(){
 })";
 
 void Renderer::initialize(){
+    ui_.initialize();
     program_=createProgram(vertexSrc,fragmentSrc);
     if(!program_)return;
 
@@ -141,5 +142,6 @@ void Renderer::draw(float t){
     drawCube({2.1f,-0.35f,-1.5f},{0.22f,0.85f,0.22f},{0.78f,0.24f,0.95f},-t*0.2f);
     drawCube({0,-0.65f,1.75f},{0.85f,0.16f,0.30f},{0.15f,0.50f,1.0f},t*0.3f);
     glBindVertexArray(0);
+    ui_.draw();
 }
 }
