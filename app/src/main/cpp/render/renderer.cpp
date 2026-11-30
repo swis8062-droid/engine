@@ -106,7 +106,7 @@ void Renderer::resize(int w,int h){
     if(h>0)camera_.setAspect(float(w)/float(h));
 }
 void Renderer::draw(float t){
-    glClearColor(0.035f,0.008f,0.055f,1.0f);
+    glClearColor(0.38f,0.68f,0.92f,1.0f); // sky blue editor background
     glClear(GL_COLOR_BUFFER_BIT|GL_DEPTH_BUFFER_BIT);
     if(!ready_)return;
     const Mat4 vp=Mat4::multiply(camera_.projection(),camera_.view());
@@ -141,6 +141,29 @@ void Renderer::draw(float t){
     drawCube({-2.1f,-0.35f,-1.5f},{0.22f,0.85f,0.22f},{0.78f,0.24f,0.95f},t*0.2f);
     drawCube({2.1f,-0.35f,-1.5f},{0.22f,0.85f,0.22f},{0.78f,0.24f,0.95f},-t*0.2f);
     drawCube({0,-0.65f,1.75f},{0.85f,0.16f,0.30f},{0.15f,0.50f,1.0f},t*0.3f);
+    // Stylized animated humanoid characters (cube-based, no external assets).
+    auto drawCharacter=[&](float x,float z,float phase,Vec3 bodyColor,Vec3 headColor){
+        float walk=std::sin(t*4.2f+phase)*0.32f;
+        float bob=std::fabs(std::sin(t*4.2f+phase))*0.07f;
+        drawCube({x,0.12f+bob,z},{0.30f,0.43f,0.20f},bodyColor,0.0f);
+        drawCube({x,0.72f+bob,z},{0.25f,0.25f,0.23f},headColor,0.0f);
+        // eye pair
+        drawCube({x-0.09f,0.75f+bob,z+0.205f},{0.045f,0.055f,0.025f},{0.04f,0.04f,0.08f},0);
+        drawCube({x+0.09f,0.75f+bob,z+0.205f},{0.045f,0.055f,0.025f},{0.04f,0.04f,0.08f},0);
+        drawCube({x-0.39f,0.12f+bob,z},{0.12f,0.36f,0.12f},bodyColor,walk);
+        drawCube({x+0.39f,0.12f+bob,z},{0.12f,0.36f,0.12f},bodyColor,-walk);
+        drawCube({x-0.14f,-0.43f+bob,z},{0.13f,0.34f,0.13f},bodyColor,walk);
+        drawCube({x+0.14f,-0.43f+bob,z},{0.13f,0.34f,0.13f},bodyColor,-walk);
+        drawCube({x-0.14f,-0.76f+bob,z+0.06f},{0.18f,0.10f,0.20f},headColor,walk);
+        drawCube({x+0.14f,-0.76f+bob,z+0.06f},{0.18f,0.10f,0.20f},headColor,-walk);
+    };
+    drawCharacter(-1.55f,-0.35f,t*0.7f,{0.18f,0.75f,0.95f},{0.95f,0.72f,0.20f});
+    drawCharacter(1.55f,-0.35f,t*0.7f+2.2f,{0.92f,0.25f,0.65f},{0.28f,0.88f,0.55f});
+    // Floating cloud-like props and distant pillars to give the scene depth.
+    drawCube({-2.8f,2.6f,-3.4f},{0.70f,0.18f,0.22f},{0.92f,0.96f,1.0f},0);
+    drawCube({-2.3f,2.65f,-3.4f},{0.50f,0.20f,0.25f},{0.96f,0.98f,1.0f},0);
+    drawCube({2.8f,2.7f,-3.5f},{0.80f,0.18f,0.25f},{0.96f,0.98f,1.0f},0);
+
     glBindVertexArray(0);
     ui_.draw();
 }
