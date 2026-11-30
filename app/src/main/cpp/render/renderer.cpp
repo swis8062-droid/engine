@@ -101,7 +101,7 @@ void Renderer::initialize(){
     ready_=true;
 }
 void Renderer::resize(int w,int h){
-    width_=w;height_=h;glViewport(0,0,w,h);
+    width_=w;height_=h;glViewport(0,0,w,h);ui_.resize(w,h);
     if(h>0)camera_.setAspect(float(w)/float(h));
 }
 void Renderer::draw(float t){
