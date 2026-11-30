@@ -105,6 +105,8 @@ void android_main(android_app* app) {
 
         const int action = AMotionEvent_getAction(event) & AMOTION_EVENT_ACTION_MASK;
         const bool down = action != AMOTION_EVENT_ACTION_UP && action != AMOTION_EVENT_ACTION_CANCEL;
+        if(action==AMOTION_EVENT_ACTION_DOWN) state->uiGesture=state->renderer.uiTap(AMotionEvent_getX(event,0),AMotionEvent_getY(event,0));
+        if(action==AMOTION_EVENT_ACTION_UP||action==AMOTION_EVENT_ACTION_CANCEL) state->uiGesture=false;
         state->input.updatePointer(down, AMotionEvent_getX(event, 0), AMotionEvent_getY(event, 0));
         const size_t pointerCount = AMotionEvent_getPointerCount(event);
         if (action == AMOTION_EVENT_ACTION_MOVE && pointerCount >= 2) {
